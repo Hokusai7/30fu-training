@@ -324,7 +324,41 @@ body[data-inside="black"] #fuTutorial>summary{background:#233c35;color:#ddf5ea}
 @media(max-width:600px){#fuTutorial>summary{flex-direction:column;padding:12px;gap:7px}#fuTutorial .lessonAction{width:100%;padding:10px 3px}#fuTutorial>#lesson{padding:10px 6px}}
 .pill .riichiMark{color:#ba2028;font-weight:900}
 body[data-inside="black"] .pill .riichiMark{color:#ff9898}
-</style></head><body><div class="app"><div class="game-version">Ver.136</div><header><div><h1>30符トレーニング</h1><div class="sub" id="levelSubtitle">アガり形から、点数を答えよう</div></div><div class="score"><span id="score">0</span> 正解<small id="streak"></small></div></header><div class="level-bar" role="group" aria-label="テーマ選択"><button type="button" id="level1" aria-pressed="true">テーマ1 <small>点数計算・30問</small></button><button type="button" id="level2" aria-pressed="false">テーマ2 <small>点差計算・30問</small></button><button type="button" id="level3" aria-pressed="false">テーマ3 <small>符の判別・30問</small></button><button type="button" id="examTab" aria-pressed="false">修了試験 <small>30問・10分</small></button></div><div class="theme-toolbar"><label>ゲーム内の背景 <select id="insideTheme"><option value="cream">生成り（標準）</option><option value="white">白</option><option value="blue">淡い青</option><option value="pink">淡いピンク</option><option value="gray">ライトグレー</option><option value="black">黒</option></select></label><label>ゲーム外の背景 <select id="outsideTheme"><option value="forest">深緑（標準）</option><option value="white">白</option><option value="blue">濃い青</option><option value="pink">淡いピンク</option><option value="black">黒</option></select></label><label id="answerModeLabel">回答方式 <select id="answerMode"><option value="choice">4択式</option><option value="number">数字入力式（発展練習）</option></select></label><label id="orderModeLabel">出題順 <select id="orderMode"><option value="random">ランダム</option><option value="ordered">問題順</option></select></label><div class="answer-settings"><label class="auto-next-setting"><input type="checkbox" id="autoNextCorrect">正解したらすぐに次の問題へ</label><label class="auto-next-setting"><input type="checkbox" id="showWrongAnswer">不正解のときにすぐに解答を表示</label></div></div><main id="game"><section class="exam-ready" id="examReady" hidden><h2>修了試験</h2><p>3つのテーマの学習成果を選択式で確認しよう。</p><p>合格したら、テーマ1・2の「数字入力式」でさらに練習できます。</p><ul><li>各テーマからランダムに10問ずつ選び、テーマ1→2→3の順に出題（全30問）</li><li>制限時間10分（途中停止なし）</li><li>点数・点差は4択、符の判別は2択</li><li>回答直後に○・×を表示。「次の問題へ」で進みます（回答の変更は不可）</li><li>詳しい解説は試験終了後に表示。試験中はチュートリアル・点差早見表・用語集を非表示</li><li>点数表はいつでも使えます。<b>一度も開かずに合格すると☆付きの修了証</b>がもらえます</li><li>30問中27問以上正解で合格</li><li>何度でも挑戦できます</li></ul><button class="restart" id="examStart" type="button">試験開始</button></section><details class="rule rules-details fu-tutorial" id="fuTutorial"><summary><span>はじめての符計算</span><span class="lessonAction">チュートリアルを<span class="lessonOpen">開く ＋</span><span class="lessonClose">閉じる −</span></span></summary><div id="lesson">
+#solveGuide{margin:0 0 16px}
+.exam-mode #solveGuide,#solveGuide section[hidden],#solveGuide[open] .guideToggle span:first-child,#solveGuide:not([open]) .guideToggle span:last-child,#solveGuide summary::-webkit-details-marker{display:none}
+#solveGuide summary{cursor:pointer;list-style:none;margin:0;gap:10px}
+.guideToggle{border:1px solid #65917e;background:#e5f3ea;color:#174737;border-radius:20px;font-size:13px;padding:8px 12px;white-space:nowrap}
+#solveGuide section{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.65;text-align:center;color:var(--ink)}
+.guideFlow,.guidePair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.guidePair{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.guideFlow>div,.guidePair>div{position:relative;background:#fffdf7;color:#233d34;border:1px solid #d9d5c6;border-radius:10px;padding:12px 5px}
+.guideFlow>div:not(:last-child)::after{content:'→';position:absolute;top:50%;left:calc(100% + 1px);width:26px;transform:translateY(-50%);color:#b38b35;font-weight:900;font-size:20px}
+#solveGuide b{display:block;font-size:15px;margin-bottom:5px}
+#solveGuide strong{display:block;margin-top:8px;padding:6px;background:#e1f1e8;color:#14543e;border-radius:6px}
+#solveGuide p{margin:10px 0 0}#solveGuide p+div{margin-top:10px}
+#solveGuide table{border-collapse:collapse;margin:6px auto 0}#solveGuide td,#solveGuide th{padding:1px 6px;border:1px solid #d7dacf}#solveGuide td strong{margin:0;padding:0 5px}
+.guideEq{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+#solveGuide .guideEq>*{margin:0}
+@media(max-width:720px){.guideFlow,.guidePair{grid-template-columns:1fr}#solveGuide section{padding:10px}#solveGuide summary{font-size:15px;gap:5px;flex-wrap:wrap;justify-content:center}.guideToggle{padding:8px;font-size:12px}.guideFlow>div:not(:last-child)::after{content:'↓';top:100%;left:50%;transform:translateX(-50%);line-height:26px}.guideFlow>div,.guidePair>div{padding:8px}.practiceHeading::before,.practiceHeading::after{display:none}}
+#guide2 .gapSample strong,#guide2 .guidePair b:not(:first-child){display:inline-block;margin:0}
+#guide2 .gapDown{color:#aa8128;font-size:22px;font-weight:bold;margin:6px 0}
+#guide2 table{background:#fffdf7;color:#233d34;width:min(100%,420px);margin-top:12px;font-variant-numeric:tabular-nums}
+#guide2 td,#guide2 th{padding:5px 3px}
+#guide2 .gapFocus{background:#c5ead7;color:#123e31;font-weight:800}
+#guide2 .directLabel{color:#ae3027}#guide2 .drawLabel{color:#185e99}
+#guide2 .guidePair strong{margin:5px 0}
+#guide2 hr{border:0;border-top:1px solid #dad6c9;margin:10px}
+
+#guide2 .guideEq{margin:12px auto}
+#guide2 .guidePair>div{padding:12px}
+#guide2 .guidePair{margin-top:10px}
+.studyKey{font-weight:800;color:inherit;background:linear-gradient(transparent 68%,rgba(232,179,55,.32) 68%);border-radius:2px}
+#solveGuide .mjword{font-weight:700}
+#solveGuide .mjword:hover,#solveGuide .mjword:focus-visible{background:#ffebad;color:#25342a}
+#solveGuide .guidePair .studyKey,#solveGuide .guideFlow .studyKey{color:#174936}
+#solveGuide .gapFocus{font-weight:900}
+#result .fuFinal,.summary-body .fuFinal{font-weight:850}
+</style></head><body><div class="app"><div class="game-version">Ver.139</div><header><div><h1>30符トレーニング</h1><div class="sub" id="levelSubtitle">アガり形から、点数を答えよう</div></div><div class="score"><span id="score">0</span> 正解<small id="streak"></small></div></header><div class="level-bar" role="group" aria-label="テーマ選択"><button type="button" id="level1" aria-pressed="true">テーマ1 <small>点数計算・30問</small></button><button type="button" id="level2" aria-pressed="false">テーマ2 <small>点差計算・30問</small></button><button type="button" id="level3" aria-pressed="false">テーマ3 <small>符の判別・30問</small></button><button type="button" id="examTab" aria-pressed="false">修了試験 <small>30問・10分</small></button></div><div class="theme-toolbar"><label>ゲーム内の背景 <select id="insideTheme"><option value="cream">生成り（標準）</option><option value="white">白</option><option value="blue">淡い青</option><option value="pink">淡いピンク</option><option value="gray">ライトグレー</option><option value="black">黒</option></select></label><label>ゲーム外の背景 <select id="outsideTheme"><option value="forest">深緑（標準）</option><option value="white">白</option><option value="blue">濃い青</option><option value="pink">淡いピンク</option><option value="black">黒</option></select></label><label id="answerModeLabel">回答方式 <select id="answerMode"><option value="choice">4択式</option><option value="number">数字入力式（発展練習）</option></select></label><label id="orderModeLabel">出題順 <select id="orderMode"><option value="random">ランダム</option><option value="ordered">問題順</option></select></label><div class="answer-settings"><label class="auto-next-setting"><input type="checkbox" id="autoNextCorrect">正解したらすぐに次の問題へ</label><label class="auto-next-setting"><input type="checkbox" id="showWrongAnswer">不正解のときにすぐに解答を表示</label></div></div><main id="game"><section class="exam-ready" id="examReady" hidden><h2>修了試験</h2><p>3つのテーマの学習成果を選択式で確認しよう。</p><p>合格したら、テーマ1・2の「数字入力式」でさらに練習できます。</p><ul><li>各テーマからランダムに10問ずつ選び、テーマ1→2→3の順に出題（全30問）</li><li>制限時間10分（途中停止なし）</li><li>点数・点差は4択、符の判別は2択</li><li>回答直後に○・×を表示。「次の問題へ」で進みます（回答の変更は不可）</li><li>詳しい解説は試験終了後に表示。試験中はチュートリアル・点差早見表・用語集を非表示</li><li>点数表はいつでも使えます。<b>一度も開かずに合格すると☆付きの修了証</b>がもらえます</li><li>30問中27問以上正解で合格</li><li>何度でも挑戦できます</li></ul><button class="restart" id="examStart" type="button">試験開始</button></section><details class="rule rules-details fu-tutorial" id="fuTutorial"><summary><span>はじめての符計算</span><span class="lessonAction">チュートリアルを<span class="lessonOpen">開く ＋</span><span class="lessonClose">閉じる −</span></span></summary><div id="lesson">
 <style>
 #lesson{background:#f6f8f4;color:#193b36;padding:clamp(9px,2vw,18px);border-radius:14px;margin-top:10px;font-size:15px;line-height:1.65;text-align:left}
 #lesson *{box-sizing:border-box}
@@ -478,7 +512,48 @@ body[data-inside="black"] .pill .riichiMark{color:#ff9898}
 <p>3,900点を指定の相手からロンすると、自分は3,900点増え、相手は3,900点減ります。<br>点差は<b>7,800点</b>縮まります。<br>別の人からロンなら、指定の相手は支払わないので<b>3,900点</b>です。</p>
 子で1,000・2,000をツモると、自分は合計4,000点増えます。<br>指定の相手が親なら4,000＋2,000で<b>6,000点</b>、子なら4,000＋1,000で<b>5,000点</b>です。
 
-</details></div></details><div class="play-panel" id="play"><h2 class="practiceHeading" id="practiceHeading">テーマ1　点数計算</h2><div class="hand-zoom-bar"><label for="handZoom">牌拡大</label><input id="handZoom" type="range" min="100" max="200" step="5" value="100"><output id="handZoomValue">100%</output></div><div class="progress"><i id="bar"></i></div><div class="action-row"><div class="timer-stats"><button class="timer-btn" id="timerBtn">00:00</button><div class="problem-stats"><span id="counter"></span><span class="correct-count">○<span id="correctCount">0</span></span><span class="wrong-count">×<span id="wrongCount">0</span></span></div></div><div class="action-buttons"><button class="top-restart-btn" id="topRestartBtn">最初から</button><button class="end-btn" id="endBtn">ここで終了</button></div><div class="prompt"><strong id="promptText">これは何点？</strong></div></div><div class="context" id="context"></div><div class="hand-area" id="handArea"></div><div id="choices" class="choice-grid"></div><div class="numeric-area" id="numeric" hidden><div class="answer-input" id="inputs"></div><div class="keypad" id="keypad"></div></div><button hidden class="score-float-open" id="examTable" type="button" aria-controls="scoreFloat" aria-expanded="false">点数表を開く ↗
+</details></div></details><div class="play-panel" id="play"><details id="solveGuide">
+<summary class="practiceHeading"><span id="practiceHeading" role="heading" aria-level="2">テーマ1　点数計算</span><span class="guideToggle"><span>解き方を見る ＋</span><span>図解を閉じる −</span></span></summary>
+<section id="guide1">
+<div class="guideFlow">
+<div><b>① 翻を数える</b>役の翻数 ＋ ドラの枚数<strong>例　白 1翻 ＋ ドラ 1枚<br>＝ 2翻</strong></div>
+<div><b>② 点数表を確認</b>このテーマはすべて30符<strong>子のロンなら<br>子・ロンの列 × 2翻の行</strong></div>
+<div><b>③ 点数を答える</b>行と列が交わるマスを見る<table><tr><th>30符</th><th>子・ロン</th></tr><tr><td>1翻</td><td>1,000</td></tr><tr><td>2翻</td><td><strong>2,000点</strong></td></tr></table></div>
+</div><p>ツモの場合は、子なら「子の支払い ／ 親の支払い」、親なら「1人あたりの支払い」を答えます。</p></section>
+<section id="guide2" hidden>
+<b>① 問題に書いてある符と翻を確認</b>
+<div class="gapSample">例　<strong>30符・2翻</strong>　自分は子、相手は親</div>
+<div class="gapDown" aria-hidden="true">↓</div>
+<b>② 点数表でアガったときの点数を調べる</b>
+自分は子なので、30符の点数表の「子」を見ます。<br>2翻の行で、直撃なら「ロン」、ツモなら「ツモ」を確認します。
+<table aria-label="30符の点数表から子の支払い例を抜粋"><thead><tr><th>30符</th><th>子のロン</th><th>子のツモ</th></tr></thead><tbody>
+<tr><td>1翻</td><td>1,000</td><td>300 ／ 500</td></tr>
+<tr class="gapFocus"><th>2翻</th><td>2,000</td><td>500 ／ 1,000</td></tr>
+<tr><td>3翻</td><td>3,900</td><td>1,000 ／ 2,000</td></tr></tbody></table>
+<p>ツモの左側は子1人の支払い、右側は親の支払いです。</p>
+<div class="gapDown" aria-hidden="true">↓</div>
+<b>③ 自分が受け取る合計と、相手が払う点数を確認</b>
+<div class="guidePair">
+<div><b class="directLabel">直撃（ロン）</b><strong>2,000点</strong>
+相手が1人で全額を払います。<hr>自分の受取　<b>2,000点</b><br>相手の支払い　<b>2,000点</b></div>
+<div><b class="drawLabel">ツモ</b><strong>500点 ／ 1,000点</strong>
+子2人が500点ずつ、親が1,000点を払います。<hr>自分の受取　<b>500 ＋ 500 ＋ 1,000 ＝ 2,000点</b><br>相手は親なので、支払いは　<b>1,000点</b></div>
+</div>
+<div class="gapDown" aria-hidden="true">↓</div>
+<b>④ 2つを足して、縮まる点差を出す</b>
+自分の点数が増え、相手の点数が減るので、両方の分だけ点差が縮まります。
+<div class="guideEq"><b>自分の受取合計</b> ＋ <b>相手の支払い</b> ＝ <strong>縮まる点差</strong></div>
+<div class="guidePair"><div><b class="directLabel">直撃</b>2,000 ＋ 2,000<strong>4,000点縮まる</strong></div>
+<div><b class="drawLabel">ツモ</b>2,000 ＋ 1,000<strong>3,000点縮まる</strong></div></div>
+</section>
+<section id="guide3" hidden>
+<div class="guidePair"><div><b>七対子</b>異なる7組のペア → 25符</div><div><b>平和のツモ</b>20符のまま</div></div>
+<p>この2つは「30符ではない」。それ以外は次の順に確認します。</p>
+<div class="guideFlow"><div><b>① 基本の20符</b>面子・アタマの符を足す<strong>例　白のポンで＋4符<br>20 ＋ 4 ＝ 24符</strong></div>
+<div><b>② 待ち方・アガり方</b>例　カンチャンでロン<strong>待ち＋2符、鳴きロン＋0符<br>24 ＋ 2 ＝ 26符</strong></div>
+<div><b>③ 一の位を切り上げる</b>合計を10符単位にする<strong>26符 → 30符<br>「30符」を選ぶ</strong></div></div>
+<p>鳴いてロンした場合は、加点がなくても30符です。</p></section>
+</details><div class="hand-zoom-bar"><label for="handZoom">牌拡大</label><input id="handZoom" type="range" min="100" max="200" step="5" value="100"><output id="handZoomValue">100%</output></div><div class="progress"><i id="bar"></i></div><div class="action-row"><div class="timer-stats"><button class="timer-btn" id="timerBtn">00:00</button><div class="problem-stats"><span id="counter"></span><span class="correct-count">○<span id="correctCount">0</span></span><span class="wrong-count">×<span id="wrongCount">0</span></span></div></div><div class="action-buttons"><button class="top-restart-btn" id="topRestartBtn">最初から</button><button class="end-btn" id="endBtn">ここで終了</button></div><div class="prompt"><strong id="promptText">これは何点？</strong></div></div><div class="context" id="context"></div><div class="hand-area" id="handArea"></div><div id="choices" class="choice-grid"></div><div class="numeric-area" id="numeric" hidden><div class="answer-input" id="inputs"></div><div class="keypad" id="keypad"></div></div><button hidden class="score-float-open" id="examTable" type="button" aria-controls="scoreFloat" aria-expanded="false">点数表を開く ↗
 見ながら解いても合格ですが、☆対象外になります
 (まずは見ながらでいいので合格を目指してください)</button><section class="result" id="result" hidden aria-live="polite"><div class="result-top"><h2 id="resultTitle"></h2><button class="next" id="next">次の問題へ</button></div><p class="answer" id="answer"></p><div class="reason" id="reason"></div><div id="reasonGlossary"></div></section></div><div class="finish-panel" id="finish" hidden><div class="finish"><h2 id="finishHeading">結果</h2><p id="examOutcome" hidden></p><div class="big" id="finishScore"></div><p id="finishTime"></p><div id="examBreakdown" hidden></div><section id="certificatePanel" hidden aria-labelledby="certificateTitle"><h3 id="certificateTitle">合格おめでとうございます！</h3><p>修了証を画像で保存できます。名前は空欄でも構いません。</p><label for="certificateName">修了証に入れる名前（任意）</label><input id="certificateName" type="text" maxlength="28" placeholder="名前・ニックネーム" autocomplete="off"><img id="certificatePreview" alt="合格者用修了証のプレビュー"><button type="button" id="certificateSave" class="restart">修了証を画像で保存（PNG）</button><p id="certificateStatus" role="status"></p></section><button class="restart" id="again">もう一度</button><button class="retry-wrong-btn" id="retry">間違えた問題をやり直す</button><button class="review-btn" id="reviewAll">解答・解説を見る</button><button class="share-x-btn" id="share">Xで共有</button></div></div><p class="image-credit">牌画像提供：<a href="https://mj-king.net/sozai/" target="_blank" rel="noopener">麻雀王国（麻雀素材）</a></p><div class="rule" id="referenceArea"><button type="button" class="score-float-open" id="scoreFloatOpen" aria-controls="scoreFloat" aria-expanded="false">点数表を開く ↗</button><details class="rules-details" open><summary>ルール</summary><div class="rules-body" id="modeRules"><section><h3>共通ルール</h3><ul class="rules-list"><li>メンゼンの手牌には、リーチの有無を表示します。</li><li>赤ドラ・供託・本場はありません。</li><li>一発・裏ドラなど、画面にない役やドラは加算しません。</li></ul></section><section id="rulesFor1"><h3>テーマ1　点数計算（30問）</h3><ul class="rules-list"><li>すべて<b>30符</b>です。鳴きあり20問、メンゼンツモ10問です。</li><li>手牌・副露・ドラから翻数を数え、親か子か、ロンかツモかを確認します。</li><li>ロンは、アガったときにもらう点数を答えます。</li><li>子のツモは、<b>子の支払い／親の支払い</b>の順に答えます。</li><li>親のツモは、<b>1人あたりの支払い</b>を答えます。</li><li>画面の「ドラ」は、ドラ表示牌ではなく、ドラそのものです。</li><li>30符4翻の切り上げ満貫は採用しません。</li></ul></section><section id="rulesFor2" hidden>
 <h3>テーマ2　点差計算（30問）</h3>
@@ -733,7 +808,7 @@ function awardStar(earned){
  return `<path d="M50 5 L63 35 L96 38 L71 60 L78 93 L50 76 L22 93 L29 60 L4 38 L37 35 Z" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" fill="${earned?'#ffda30':'#e2e4e6'}" stroke="${earned?'#b87c00':'#888e94'}" ${earned?'':'stroke-dasharray="4 7"'}/>`;
 }
 function finishExam(reason){if(level!==4||finished)return;closeExamTable();if(records.length===order.length)reason='complete';if($('askAction').open)decideAction(false);const duration=Math.min(600000,elapsed());finished=true;paused=false;done=true;elapsedMs=duration;clearTimeout(advanceTimer);const answered=records.length;for(let i=answered;i<order.length;i++)records.push({q:order[i],firstTry:false,wrongChoices:[],unanswered:true});wrong=order.length-correct;pos=order.length;stats();document.body.classList.remove('exam-active');$('play').hidden=true;$('examReady').hidden=true;$('finish').hidden=false;$('finishHeading').textContent='修了試験の結果';const pass=correct>=27;if(pass)issueCertificate(duration);else resetCertificate();const outcome=$('examOutcome');outcome.hidden=false;outcome.innerHTML=pass?`<svg width="38" height="38" viewBox="0 0 100 100" style="vertical-align:-.19em;margin-right:8px" aria-hidden="true">${awardStar(!examTableUsed)}</svg>合格<small style="display:block;font-size:15px">${examTableUsed?'点数表を使用':'点数表なし'}</small>`:'不合格';outcome.className=pass?'exam-pass':'exam-fail';$('finishScore').textContent=correct+' / '+order.length;$('finishTime').textContent=(reason==='timeout'?'時間切れ　｜　':'')+'正答率 '+(correct/order.length*100).toFixed(1)+'%　｜　所要時間 '+timeText(duration)+(answered<order.length?'　｜　未回答 '+(order.length-answered)+'問':'');const breakdown=$('examBreakdown');breakdown.hidden=false;breakdown.replaceChildren();['点数計算','点差計算','符の判別'].forEach((label,i)=>{const group=records.filter(r=>r.q.level===i+1);const row=document.createElement('div'),name=document.createElement('span'),value=document.createElement('strong');name.textContent='テーマ'+(i+1)+'：'+label;value.textContent=group.filter(r=>r.firstTry).length+' / '+group.length;row.append(name,value);breakdown.append(row)});$('retry').hidden=true;showPanel('finish')}
-function changeLevel(n,approved=false){if(n===level)return;if(!approved&&!finished&&(level===4||records.length||hadWrong||inputs.some(x=>x.value)))return askAction(level===4?'試験を中止してテーマを切り替えますか？':'テーマを切り替えると、現在の進行状況はリセットされます。よろしいですか？','切り替える',()=>changeLevel(n,true));if(level===4)closeExamTable();level=n;$('practiceHeading').textContent=['','テーマ1　点数計算','テーマ2　点差計算','テーマ3　符の判別','修了試験'][n];for(let i=1;i<=4;i++)$('rulesFor'+i).hidden=i!==level;document.body.classList.toggle('exam-mode',n===4);document.body.classList.remove('exam-active');$('timerBtn').disabled=false;$('timerBtn').classList.remove('exam-urgent');$('endBtn').textContent='ここで終了';for(let i=1;i<=3;i++)$('level'+i).setAttribute('aria-pressed',String(n===i));$('examTab').setAttribute('aria-pressed',String(n===4));$('answerModeLabel').hidden=n===3||n===4;$('levelSubtitle').textContent=n===4?'3テーマ混合・30問・制限時間10分':n===3?'アガり形から、30符かどうかを判別しよう':n===2?'アガり形から、相手との点差の縮まりを答えよう':'アガり形から、点数を答えよう';if(n===4)prepareExam(false);else start()}
+function changeLevel(n,approved=false){if(n===level)return;if(!approved&&!finished&&(level===4||records.length||hadWrong||inputs.some(x=>x.value)))return askAction(level===4?'試験を中止してテーマを切り替えますか？':'テーマを切り替えると、現在の進行状況はリセットされます。よろしいですか？','切り替える',()=>changeLevel(n,true));if(level===4)closeExamTable();level=n;$('solveGuide').open=false;for(let i=1;i<=3;i++)$('guide'+i).hidden=i!==n;$('practiceHeading').textContent=['','テーマ1　点数計算','テーマ2　点差計算','テーマ3　符の判別','修了試験'][n];for(let i=1;i<=4;i++)$('rulesFor'+i).hidden=i!==level;document.body.classList.toggle('exam-mode',n===4);document.body.classList.remove('exam-active');$('timerBtn').disabled=false;$('timerBtn').classList.remove('exam-urgent');$('endBtn').textContent='ここで終了';for(let i=1;i<=3;i++)$('level'+i).setAttribute('aria-pressed',String(n===i));$('examTab').setAttribute('aria-pressed',String(n===4));$('answerModeLabel').hidden=n===3||n===4;$('levelSubtitle').textContent=n===4?'3テーマ混合・30問・制限時間10分':n===3?'アガり形から、30符かどうかを判別しよう':n===2?'アガり形から、相手との点差の縮まりを答えよう':'アガり形から、点数を答えよう';if(n===4)prepareExam(false);else start()}
 $('level1').onclick=()=>changeLevel(1);$('level2').onclick=()=>changeLevel(2);$('level3').onclick=()=>changeLevel(3);$('examTab').onclick=()=>changeLevel(4);$('examStart').onclick=startExam;
 
 let certificateData=null;
@@ -976,6 +1051,12 @@ add('明刻（ポン）','同じ牌を2枚持ち、ポンして作った3枚の�
 add('オール','親がツモしたときに、子3人が同じ点数を支払います。1,000オールなら1人1,000点ずつです。')
 add('アガり点','アガった人が受け取る点数です。点差の変化を調べるときは、相手の支払いも考えます。')
 add('牌姿','手牌の並びや組み合わせのことです。')
+add('点数表','符と翻に対応する点数をまとめた表です。親か子か、ロンかツモかで見る場所が変わります。')
+add('直撃','点差を縮めたい相手からロンすること。相手が支払った点数と同じだけ自分の点数も増えます。')
+add('七対子（チートイツ）|七対子','同じ牌2枚のペアを7種類そろえる役です。符は25符固定で、切り上げません。')
+add('鳴きロン','チーやポンなどで鳴いたあとにロンすること。ロンによる10符の加算はありません。')
+add('受取合計|受取額','アガった自分が受け取る点数の合計です。ツモなら3人の支払いを足します。')
+add('支払額|支払い','アガった人に渡す点数です。点差計算では、指定された相手が払った分を確認します。')
 const re=new RegExp([...defs.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu');
 const pop=document.createElement('div');pop.id='wordPop';pop.hidden=true;pop.setAttribute('role','tooltip');document.body.append(pop);
 let active=null;
@@ -990,18 +1071,33 @@ function show(el){
  pop.style.left=Math.max(10,Math.min(innerWidth-w-10,r.left+(r.width-w)/2))+'px';
  pop.style.top=Math.max(8,r.top>hgt+14?r.top-hgt-9:Math.min(innerHeight-hgt-8,r.bottom+9))+'px'
 }
+function emphasize(scope){
+ const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ const key=/[＋−]?[0-9][0-9,]*(?:\.[0-9]+)?(?:点縮まる|点ずつ|点|符|翻|倍|枚|人)|自分の受取合計|自分の受取|相手の支払い|指定された相手|一の位|切り上げ(?:ます|る|て)?|食い下がり|待ち方|アガり方|鳴きロン|役牌のアタマ|平和のツモ|七対子|カンチャン|直撃|子のロン|子のツモ|親のツモ|役ごとの翻数|ドラの枚数|アガり点|点数表/gu;
+ for(const t of nodes){
+ const p=t.parentElement;
+ if(p.closest('summary,button,nav,table,script,style,b,strong,.mjword,.studyKey,.context,.hand-area,.controlNote,.tiles,.fuPics,.sample,.test,.pieces,.exampleHand,.dialog-answer,#answer,.fuLine>span:last-child'))continue;
+ const f=document.createDocumentFragment();let pos=0;
+ for(const m of t.data.matchAll(key)){
+ const k=document.createElement('span');k.className='studyKey';k.textContent=m[0];f.append(t.data.slice(pos,m.index),k);pos=m.index+m[0].length;
+ }
+ if(pos){f.append(t.data.slice(pos));t.replaceWith(f)}
+ }
+}
 function mark(scope=lesson){
+ emphasize(scope);
  hide();const seen=new Set(),walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT),nodes=[];
  while(walker.nextNode())nodes.push(walker.currentNode);
  for(const t of nodes){
- const p=t.parentElement;if(p.closest('summary,.hand-area,.context,.explanation-glossary,#wordPop,style,script,button,nav,table,.controlNote,.tiles,.sample,.sum,.test,.pieces,.exampleHand'))continue;
+ const p=t.parentElement;if(p.closest('summary,.hand-area,.context,.explanation-glossary,#wordPop,style,script,button,nav,table:not(#solveGuide table),.controlNote,.tiles,.sample,.sum,.test,.pieces,.exampleHand'))continue;
  if(p.closest('.mjword')){seen.add(defs.get(p.closest('.mjword').dataset.mj)[0]);continue}
  const str=t.data,f=document.createDocumentFragment();let pos=0;
  for(const m of str.matchAll(re)){
  const k=m[0],i=m.index;
  if(k==='子'&&/[数萬筒索幺九順刻槓面対]/.test(str[i-1]||''))continue;
  const el=document.createElement('span'),[label,desc]=defs.get(k);
- el.className='mjword'+(!seen.has(label)&&!(scope===lesson?p.closest('.felt,details,.row,.heading,.proof'):p.closest('.fuLine>span:last-child,.fuFinal,.fuNote'))?' first':'');if(el.className.includes('first'))seen.add(label);
+ el.className='mjword'+(!seen.has(label)&&!(scope===lesson?p.closest('.felt,details,.row,.heading,.proof'):p.closest('.fuLine>span:last-child,.fuFinal,.fuNote,table'))?' first':'');if(el.className.includes('first'))seen.add(label);
  el.dataset.mj=k;el.textContent=k;el.tabIndex=0;el.setAttribute('aria-label',k+'。'+desc);
  f.append(str.slice(pos,i),el);pos=i+k.length}
  if(pos){f.append(str.slice(pos));t.replaceWith(f)}
@@ -1012,7 +1108,7 @@ document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&term(e)&&
 document.addEventListener('focusin',e=>{if(term(e)&&term(e).matches(':focus-visible'))show(term(e))});
 document.addEventListener('focusout',hide);
 document.addEventListener('click',e=>{const el=term(e);if(el){if(active===el&&e.pointerType==='touch')hide();else show(el)}else if(getSelection().isCollapsed)hide()});
-document.addEventListener('selectionchange',()=>{const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed||!sel.anchorNode?.parentElement?.closest('#lesson,#result,#summaryList'))return;
+document.addEventListener('selectionchange',()=>{const sel=getSelection();if(!sel.rangeCount||sel.isCollapsed||!sel.anchorNode?.parentElement?.closest('#lesson,#result,#summaryList,#solveGuide'))return;
 const range=sel.getRangeAt(0),el=[...document.querySelectorAll('.mjword')].find(x=>range.intersectsNode(x));if(el)show(el)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 window.addEventListener('scroll',hide,true);window.addEventListener('resize',hide);
@@ -1031,6 +1127,8 @@ function observeAnswers(){
 }
 document.getElementById('summaryDialog').addEventListener('close',hide);
 observeAnswers();
+for(const guide of document.querySelectorAll('#solveGuide section'))mark(guide);
+for(const rule of document.querySelectorAll('#modeRules section,#glossary dd'))emphasize(rule);
 mark();watch();
 })();
 </script><script>
